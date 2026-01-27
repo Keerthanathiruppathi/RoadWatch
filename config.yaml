@@ -1,0 +1,66 @@
+# RoadWatch Configuration File
+
+# Model Configuration
+model:
+  name: "yolov8n"  # YOLOv8 nano for fast detection
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  device: "cuda"  # Use "cpu" if GPU not available
+
+# Detection Classes
+classes:
+  vehicle: [2, 3, 5, 7]  # car, motorcycle, bus, truck
+  person: [0]
+  traffic_light: [9]
+
+# Violation Detection Parameters
+violations:
+  # Speed detection (requires calibration)
+  speeding:
+    enabled: true
+    speed_limit_kmh: 60
+    detection_line_y: 0.5  # Relative position (0-1)
+  
+  # Wrong-way detection
+  wrong_way:
+    enabled: true
+    expected_direction: "down"  # up, down, left, right
+  
+  # No helmet detection (for motorcycles)
+  no_helmet:
+    enabled: true
+    confidence_threshold: 0.6
+  
+  # Red light violation
+  red_light:
+    enabled: true
+    stop_line_y: 0.7  # Relative position (0-1)
+  
+  # No parking zone violation
+  no_parking:
+    enabled: true
+    zones: []  # Define rectangular zones [[x1,y1,x2,y2], ...]
+  
+  # Lane violation
+  lane_violation:
+    enabled: true
+
+# Video Processing
+video:
+  input_source: 0  # 0 for webcam, or path to video file
+  output_dir: "output"
+  save_violations: true
+  display_realtime: true
+  fps_limit: 30
+
+# Tracking
+tracking:
+  enabled: true
+  max_disappeared: 30
+  min_hits: 3
+
+# Logging
+logging:
+  level: "INFO"
+  save_logs: true
+  log_file: "logs/roadwatch.log"
