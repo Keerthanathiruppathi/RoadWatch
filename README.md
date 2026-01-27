@@ -226,9 +226,6 @@ model:
 - Adjust IOU threshold
 - Fine-tune violation parameters
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 📄 License
 
@@ -246,4 +243,4 @@ For questions or support, please open an issue on GitHub.
 
 ---
 
-**Note**: This system is designed for educational and research purposes. For production deployment in traffic enforcement, please ensure compliance with local regulations and privacy laws.
+
