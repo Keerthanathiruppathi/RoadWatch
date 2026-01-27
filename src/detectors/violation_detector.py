@@ -3,6 +3,7 @@ Violation Detector Module
 Main module for detecting various traffic violations
 """
 
+import cv2
 import numpy as np
 import logging
 from typing import Dict, List, Tuple, Any
@@ -25,6 +26,13 @@ class ViolationDetector:
         """
         self.config = config
         self.violations_config = config.get('violations', {})
+        
+        # Calibration parameters (should be set per camera installation)
+        # Get from config or use default (frame height represents 30 meters)
+        # This MUST be calibrated for accurate speed detection
+        self.pixels_per_meter_calibration = self.violations_config.get(
+            'speeding', {}
+        ).get('frame_height_meters', 30.0)
         
         # Store detected violations
         self.detected_violations = []
@@ -52,6 +60,11 @@ class ViolationDetector:
             
         Returns:
             Tuple of (is_violation, speed_kmh)
+            
+        Note:
+            Speed calculation requires proper calibration of pixels_per_meter.
+            Default calibration assumes frame height represents 30 meters.
+            This MUST be adjusted per camera installation for accuracy.
         """
         if not self.violations_config.get('speeding', {}).get('enabled', False):
             return False, 0
@@ -59,9 +72,9 @@ class ViolationDetector:
         if velocity is None:
             return False, 0
         
-        # Simple calibration: assume frame height represents ~30 meters
-        # This is a rough estimate and should be calibrated per camera
-        pixels_per_meter = frame_height / 30.0
+        # Calibration: calculate pixels per meter
+        # This should be set during camera installation by measuring known distances
+        pixels_per_meter = frame_height / self.pixels_per_meter_calibration
         velocity_mps = velocity / pixels_per_meter
         velocity_kmh = velocity_mps * 3.6
         
@@ -124,6 +137,11 @@ class ViolationDetector:
             
         Returns:
             Tuple of (is_violation, confidence)
+            
+        Note:
+            This is a simplified placeholder implementation using color-based heuristics.
+            In production, this should be replaced with a specialized helmet detection ML model.
+            Current implementation assumes darker colors in head region indicate helmet presence.
         """
         if not self.violations_config.get('no_helmet', {}).get('enabled', False):
             return False, 0.0
@@ -147,15 +165,17 @@ class ViolationDetector:
             return False, 0.0
         
         # Convert to HSV for better color analysis
-        import cv2
         hsv = cv2.cvtColor(head_region, cv2.COLOR_BGR2HSV)
         
         # Check for dark colors (typical helmet colors)
-        # This is a placeholder logic
+        # Helmet detection threshold: darker regions (V < 150) might indicate helmet
+        # This value may need adjustment based on lighting conditions
+        # In practice, a trained ML model should replace this heuristic
+        helmet_detection_threshold = 150
         mean_value = np.mean(hsv[:, :, 2])
         
         # Very simplified logic - should be replaced with actual ML model
-        has_helmet = mean_value < 150  # Darker regions might indicate helmet
+        has_helmet = mean_value < helmet_detection_threshold
         confidence = 0.6  # Placeholder confidence
         
         is_violation = not has_helmet

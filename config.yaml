@@ -20,6 +20,10 @@ violations:
     enabled: true
     speed_limit_kmh: 60
     detection_line_y: 0.5  # Relative position (0-1)
+    # Calibration: frame height represents this many meters in real world
+    # IMPORTANT: This MUST be calibrated per camera installation
+    # Measure a known distance in the camera view to set this accurately
+    frame_height_meters: 30
   
   # Wrong-way detection
   wrong_way:

@@ -5,6 +5,7 @@ Functions for drawing bounding boxes, labels, and violation overlays
 
 import cv2
 import numpy as np
+from datetime import datetime
 
 
 class Colors:
@@ -225,7 +226,6 @@ def create_output_frame(frame, title="RoadWatch Detection"):
                cv2.FONT_HERSHEY_SIMPLEX, 1.0, Colors.GREEN, 2, cv2.LINE_AA)
     
     # Add timestamp
-    from datetime import datetime
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     cv2.putText(title_bar, timestamp, (width - 250, 35),
                cv2.FONT_HERSHEY_SIMPLEX, 0.6, Colors.WHITE, 1, cv2.LINE_AA)
