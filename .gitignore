@@ -62,8 +62,10 @@ venv.bak/
 *~
 
 # Project specific
-output/
-logs/
+output/*
+!output/README.md
+logs/*
+!logs/.gitkeep
 *.mp4
 *.avi
 *.mov

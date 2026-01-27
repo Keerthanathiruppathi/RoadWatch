@@ -1,0 +1,39 @@
+# Logs Directory
+
+This directory stores RoadWatch system logs.
+
+## Log Files
+
+- **roadwatch.log**: Main system log with detection events, violations, and errors
+- Format: Timestamped entries with log level
+
+## Configuration
+
+Configure logging in `config.yaml`:
+
+```yaml
+logging:
+  level: "INFO"          # DEBUG, INFO, WARNING, ERROR
+  save_logs: true        # Enable/disable logging
+  log_file: "logs/roadwatch.log"
+```
+
+## Log Levels
+
+- **DEBUG**: Detailed information for debugging
+- **INFO**: General information about system operation
+- **WARNING**: Warning messages for potential issues
+- **ERROR**: Error messages for failures
+
+## Viewing Logs
+
+```bash
+# View recent logs
+tail -f logs/roadwatch.log
+
+# Search for violations
+grep "violation detected" logs/roadwatch.log
+
+# Count errors
+grep "ERROR" logs/roadwatch.log | wc -l
+```
